@@ -13,6 +13,10 @@
     "linkedin": {
       "url": "https://www.linkedin.com/in/mert-yasin/",
       "label": "linkedin.com/in/mert-yasin"
+    },
+    "website": {
+      "url": "https://mertyas.in",
+      "label": "mertyas.in"
     }
   }
 }

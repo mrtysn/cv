@@ -9,9 +9,28 @@ export default function MyHeader() {
 
   return (
     <div>
-      <Header as="h1" className="fontHeader">
+      <Header
+        as="h1"
+        className="fontHeader"
+        style={headerData.contact.website ? { marginBottom: 0 } : undefined}
+      >
         {headerData.name}
       </Header>
+      {headerData.contact.website && (
+        <div
+          style={{ textAlign: "center", marginBottom: "14px" }}
+          className="px10"
+        >
+          <a
+            href={headerData.contact.website.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={"colorHighlight"}
+          >
+            {headerData.contact.website.label}
+          </a>
+        </div>
+      )}
       <div style={{ textAlign: "center" }} className="px14">
         {headerData.title}
       </div>

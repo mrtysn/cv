@@ -206,6 +206,9 @@ Contains personal information displayed in the page header.
 | `contact.linkedin` | object | ✅ | LinkedIn profile information |
 | `contact.linkedin.url` | string | ✅ | LinkedIn profile URL |
 | `contact.linkedin.label` | string | ✅ | Display text for LinkedIn link |
+| `contact.website` | object | ❌ | Personal website, shown in small text under the name; omit it and nothing renders |
+| `contact.website.url` | string | ✅ | Website URL |
+| `contact.website.label` | string | ✅ | Display text for the website link |
 
 ---
 

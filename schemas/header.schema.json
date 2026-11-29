@@ -82,6 +82,24 @@
               "examples": ["linkedin/johndoe"]
             }
           }
+        },
+        "website": {
+          "type": "object",
+          "description": "Personal website, shown in small text under the name. Optional: leave it out and nothing renders",
+          "required": ["url", "label"],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Website URL",
+              "examples": ["https://johndoe.com"]
+            },
+            "label": {
+              "type": "string",
+              "description": "Display text for the website link",
+              "examples": ["johndoe.com"]
+            }
+          }
         }
       }
     }
