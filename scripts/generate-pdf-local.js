@@ -38,13 +38,27 @@ async function waitForServer(maxAttempts = 60, intervalMs = 1000) {
 }
 
 /**
+ * Stop the dev server started by startDevServer, with every process in its group
+ */
+function stopDevServer(serverProcess) {
+  try {
+    process.kill(-serverProcess.pid, 'SIGTERM');
+  } catch (error) {
+    if (error.code !== 'ESRCH') throw error;
+  }
+}
+
+/**
  * Start dev server and return the process
  */
 function startDevServer() {
   console.log('🚀 Starting dev server...');
+  // Its own process group, so stopDevServer can end pnpm and the react-scripts
+  // children it starts together. A SIGTERM to pnpm alone left the server
+  // listening on :3000 after the script exited.
   const serverProcess = spawn('pnpm', ['run', 'start'], {
     stdio: 'pipe',
-    detached: false
+    detached: true
   });
 
   // Suppress server output unless there's an error
@@ -73,10 +87,12 @@ if (require.main === module) {
       const scale = scaleArg ? parseFloat(scaleArg.split('=')[1]) : 1.0;
       // --query=preset=backend  appends a view-selecting query string to the URL
       // --out=/abs/path.pdf     writes there instead of pdfs/ and skips the repo-root copy
+      // --show                  opens a visible Chrome window to watch the render (headless otherwise)
       const queryArg = args.find(arg => arg.startsWith('--query='));
       const query = queryArg ? queryArg.slice('--query='.length) : undefined;
       const outArg = args.find(arg => arg.startsWith('--out='));
       const outPath = outArg ? outArg.slice('--out='.length) : undefined;
+      const show = args.includes('--show');
 
       if (scaleArg && (isNaN(scale) || scale < 0.1 || scale > 2.0)) {
         console.error('❌ Scale must be between 0.1 and 2.0');
@@ -105,7 +121,7 @@ if (require.main === module) {
       }
 
       // Generate PDF
-      const result = await generatePDF({ pageUrl: 'http://localhost:3000/cv', scale, query, outPath });
+      const result = await generatePDF({ pageUrl: 'http://localhost:3000/cv', scale, query, outPath, show });
 
       console.log(`\n🎉 PDF Generation Complete!`);
       console.log(outPath
@@ -118,7 +134,7 @@ if (require.main === module) {
       // Clean exit
       if (serverStartedByUs && serverProcess) {
         console.log('🛑 Stopping dev server...');
-        serverProcess.kill('SIGTERM');
+        stopDevServer(serverProcess);
       }
 
       process.exit(0);
@@ -132,7 +148,7 @@ if (require.main === module) {
         if (errorOutput) {
           console.error('Server error output:', errorOutput);
         }
-        serverProcess.kill('SIGTERM');
+        stopDevServer(serverProcess);
       }
 
       process.exit(1);

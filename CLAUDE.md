@@ -26,7 +26,7 @@ pnpm only, not npm, not yarn.
 | `pnpm start` | Dev server on :3000 (`BROWSER=none`) |
 | `pnpm build` | Production build, then `scripts/prerender.js` |
 | `pnpm generate-pdf` | Build, then render the PDF via Puppeteer |
-| `pnpm generate-pdf-local` | Render the PDF against a running dev server |
+| `pnpm generate-pdf-local` | Render the PDF against a running dev server, headless; `--show` opens the Chrome window |
 | `pnpm record-preview` | Build, then record the README preview GIF (needs `ffmpeg`) |
 | `pnpm deploy` | Build and publish to the `gh-pages` branch |
 | `scripts/check-cv-pdf` | Check the PDF the way an ATS reads it (below) |

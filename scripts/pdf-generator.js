@@ -10,11 +10,12 @@ const { serveBuild } = require('./serve-build');
  * @param {boolean} options.useLocalBuild - Serve build/ over HTTP instead of using the deployed URL
  * @param {number} options.scale - Scale factor for PDF content (0.1-2.0, default: 1.0). Lower values reduce content size.
  * @param {string} options.query - Query string appended to the URL (e.g. "preset=backend"), selecting a view the same way the toggles UI encodes it
+ * @param {boolean} options.show - Open a visible Chrome window to watch the render. Headless otherwise, locally and in CI alike.
  * @param {string} options.outPath - Write the PDF to this exact path instead of pdfs/, and do not refresh the repo-root copy. For one-off renders (e.g. a preset view for a job application) that must not enter the repo's versioned artifacts.
  * @returns {Promise<{filename: string, outputPath: string, repoPath: string|null, version: string}>}
  */
 async function generatePDF(options = {}) {
-  const { pageUrl, useLocalBuild = false, scale = 1.0, query, outPath } = options;
+  const { pageUrl, useLocalBuild = false, scale = 1.0, query, outPath, show = false } = options;
   let browser;
   let staticServer;
 
@@ -28,7 +29,7 @@ async function generatePDF(options = {}) {
 
     // Launch browser with GitHub Actions compatible options
     browser = await puppeteer.launch({
-      headless: process.env.CI === 'true' ? 'new' : false,
+      headless: show ? false : 'new',
       args: [
         '--no-sandbox',
         '--disable-setuid-sandbox',
