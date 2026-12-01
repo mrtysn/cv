@@ -1,6 +1,11 @@
 import React, { useRef } from "react";
 import { CV_VERSION } from "../constants";
 
+// Progress notes for a local run; the live CV keeps the visitor's console quiet.
+const devLog = (...args) => {
+  if (process.env.NODE_ENV === "development") console.log(...args);
+};
+
 // Positioning and the scroll fade belong to ControlStrip; this is only the button.
 const PdfDownloadButton = () => {
   const buttonRef = useRef(null);
@@ -21,7 +26,7 @@ const PdfDownloadButton = () => {
         );
         
         if (pdfAsset) {
-          console.log(`📥 Downloading PDF from GitHub Releases: ${pdfAsset.name}`);
+          devLog(`📥 Downloading PDF from GitHub Releases: ${pdfAsset.name}`);
           // Create download link and trigger download
           const link = document.createElement('a');
           link.href = pdfAsset.browser_download_url;
@@ -89,7 +94,7 @@ const PdfDownloadButton = () => {
       pdf.addImage(imgData, "JPEG", margin, margin, contentWidth, contentHeight);
       pdf.save(`Mert_Yasin_CV_${CV_VERSION.replace(/\./g, '_')}.pdf`);
       
-      console.log('📄 PDF generated locally (fallback mode)');
+      devLog('📄 PDF generated locally (fallback mode)');
     } catch (error) {
       console.error("Local PDF generation failed:", error);
       alert('PDF generation failed. Please try again or contact support.');
@@ -105,11 +110,11 @@ const PdfDownloadButton = () => {
     }
 
     try {
-      console.log('🔍 Attempting to download from GitHub Releases...');
+      devLog('🔍 Attempting to download from GitHub Releases...');
       const success = await downloadFromGitHubReleases();
       
       if (!success) {
-        console.log('⚠️  GitHub Releases unavailable, falling back to local generation...');
+        devLog('⚠️  GitHub Releases unavailable, falling back to local generation...');
         await generatePDFLocally();
       }
     } finally {
