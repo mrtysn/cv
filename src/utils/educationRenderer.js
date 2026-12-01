@@ -5,8 +5,6 @@ export const renderInstitutionTitle = (institution, program = null) => {
   return (
     <a
       href={institution.url}
-      target="_blank"
-      rel="noopener noreferrer"
       style={{ color: "rgba(0,0,0,.87)" }}
     >
       {institution.name}
@@ -51,7 +49,7 @@ export const renderEducationItems = (education) => {
           let content = achievement;
           Object.entries(education.links).forEach(([linkText, linkData]) => {
             const classNameAttr = linkData.className ? ` class="${linkData.className}"` : '';
-            const linkElement = `<a href="${linkData.url}" target="_blank" rel="noopener noreferrer"${classNameAttr}>${linkText}</a>`;
+            const linkElement = `<a href="${linkData.url}"${classNameAttr}>${linkText}</a>`;
             content = content.replace(`{${linkText}}`, linkElement);
           });
           items.push(<span key={index} dangerouslySetInnerHTML={{ __html: content }} />);
@@ -68,8 +66,6 @@ export const renderJobTitle = (education) => {
     return (
       <a
         href={education.program.url}
-        target="_blank"
-        rel="noopener noreferrer"
         style={{ color: "rgba(0,0,0,.87)" }}
       >
         {education.program.name}

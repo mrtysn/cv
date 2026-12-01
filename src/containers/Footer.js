@@ -16,8 +16,6 @@ class Footer extends React.Component {
         <span>
           Designed and developed by{" "}
           <a
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://mertyas.in/"
           >
             Mert Yaşin
@@ -27,24 +25,18 @@ class Footer extends React.Component {
         <span>
           Powered by{" "}
           <a
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://react.semantic-ui.com/"
           >
             Semantic UI
           </a>
           {" & "}
           <a
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://reactjs.org/"
           >
             React
           </a>{" "}
           ▸ {CV_VERSION} ▸ {DATE} ▸{" "}
           <a
-            target="_blank"
-            rel="noopener noreferrer"
             href="https://github.com/mrtysn/cv"
           >
             source

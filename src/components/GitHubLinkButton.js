@@ -4,8 +4,6 @@ import React from "react";
 const GitHubLinkButton = () => (
   <a
     href="https://github.com/mrtysn/cv"
-    target="_blank"
-    rel="noopener noreferrer"
     className="stripIconLink"
     title="View this CV's source on GitHub"
     aria-label="View this CV's source on GitHub"

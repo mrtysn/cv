@@ -61,8 +61,6 @@ export default function MyHeader() {
         >
           <a
             href={headerData.contact.website.url}
-            target="_blank"
-            rel="noopener noreferrer"
             className={"colorHighlight"}
           >
             {headerData.contact.website.label}
@@ -87,8 +85,6 @@ export default function MyHeader() {
         <Separator />
         <a
           href={`mailto:${headerData.contact.email}`}
-          target="_blank"
-          rel="noopener noreferrer"
           className={"colorHighlight"}
         >
           {headerData.contact.email}
@@ -96,8 +92,6 @@ export default function MyHeader() {
         <Separator />
         <a
           href={headerData.contact.github.url}
-          target="_blank"
-          rel="noopener noreferrer"
           className={"colorHighlight"}
         >
           {headerData.contact.github.label}
@@ -105,8 +99,6 @@ export default function MyHeader() {
         <Separator />
         <a
           href={headerData.contact.linkedin.url}
-          target="_blank"
-          rel="noopener noreferrer"
           className={"colorHighlight"}
         >
           {headerData.contact.linkedin.label}

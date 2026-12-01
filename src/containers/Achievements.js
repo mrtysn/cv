@@ -14,7 +14,7 @@ const renderContent = (item) => {
 
   Object.entries(item.links).forEach(([linkText, linkData]) => {
     const classNameAttr = linkData.className && linkData.className.trim() ? ` class="${linkData.className}"` : '';
-    const linkElement = `<a href="${linkData.url}" target="_blank" rel="noopener noreferrer"${classNameAttr}>${linkText}</a>`;
+    const linkElement = `<a href="${linkData.url}"${classNameAttr}>${linkText}</a>`;
     content = content.replace(`{${linkText}}`, linkElement);
   });
 
