@@ -96,7 +96,7 @@
     "location": "Prague, Czech Republic",
     "program": {
       "name": "Vision and Sports Summer School (VS3)",
-      "url": "http://cmp.felk.cvut.cz/summerschool2016/"
+      "url": "https://cmp.felk.cvut.cz/summerschool2016/"
     },
     "endDate": "08/2016",
     "tags": ["academic", "ml"],
@@ -181,7 +181,7 @@
         "className": ""
       },
       "math contests": {
-        "url": "https://www.cemc.uwaterloo.ca/contests/past_contests.html",
+        "url": "https://cemc.uwaterloo.ca/resources/past-contests",
         "className": ""
       },
       "American Mathematics Competition": {
@@ -189,7 +189,7 @@
         "className": ""
       },
       "National Antalya Mathematics Olympics": {
-        "url": "http://matolimp.akdeniz.edu.tr/",
+        "url": "https://matolimp.akdeniz.edu.tr/",
         "className": ""
       }
     }

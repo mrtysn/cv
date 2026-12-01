@@ -31,7 +31,7 @@ class Footer extends React.Component {
           </a>
           {" & "}
           <a
-            href="https://reactjs.org/"
+            href="https://react.dev/"
           >
             React
           </a>{" "}
