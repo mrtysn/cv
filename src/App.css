@@ -164,7 +164,10 @@ div#narrowSkillTitle {
   transition: opacity 0.2s ease;
 }
 
+/* The PDF control is a link, the others are buttons: the same chip either way. */
 .stripButton {
+  display: inline-block;
+  text-decoration: none;
   background-color: transparent;
   border: none;
   border-radius: 4px;

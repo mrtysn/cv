@@ -1,5 +1,7 @@
-export const CV_VERSION = "v3.11";
-export const DATE = "11/2026";
+export const CV_VERSION = "v3.12";
+export const DATE = "12/2026";
+// The cv-latest release's PDF under the fixed name CI gives it (.github/workflows/build-and-publish.yml).
+export const PDF_URL = "https://github.com/mrtysn/cv/releases/download/cv-latest/Mert_Yasin_CV.pdf";
 export const PDF_SCALE = 0.92; // PDF generation scale (0.1-2.0). Lower = smaller content, higher = larger content
 
 /**

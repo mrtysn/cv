@@ -103,10 +103,12 @@ jobs:
 
       - name: 🚀 Update rolling cv-latest release
         # cv-latest always holds the current PDF (delete + recreate so no stale
-        # versioned assets accumulate). This is what the site download button uses.
+        # versioned assets accumulate). The site's download button links
+        # Mert_Yasin_CV.pdf here by that fixed name (PDF_URL in src/constants.js):
+        # it is the repo-root copy generate-pdf.js writes beside the versioned one.
         run: |
           gh release delete cv-latest --cleanup-tag --yes || true
-          gh release create cv-latest pdfs/Mert_Yasin_CV_*.pdf \
+          gh release create cv-latest pdfs/Mert_Yasin_CV_*.pdf Mert_Yasin_CV.pdf \
             --title "CV PDF (latest)" \
             --notes "Current CV PDF — version ${{ steps.version.outputs.version }}, commit ${{ github.sha }}."
         env:
