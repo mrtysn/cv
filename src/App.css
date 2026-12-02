@@ -287,3 +287,12 @@ div#narrowSkillTitle {
     padding-top: 48px !important; /* Space for the fixed control strip */
   }
 }
+
+/* Semantic UI's reset raises sup with position: relative; top: -.5em. Chrome then writes "st" into the PDF
+   as a separate piece, and text extractors (an ATS among them) read "Ranked 1 in". The same lift through
+   vertical-align keeps it in the line: identical on screen, read as "1st" (scripts/check-cv-pdf). */
+sup {
+  position: static;
+  top: auto;
+  vertical-align: 0.5em;
+}
