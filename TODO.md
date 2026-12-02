@@ -11,7 +11,6 @@ Task tracking for CV repository. Rules: mark tasks completed immediately when fi
 - [ ] Add responsive breakpoints for tablet view (improve 451px-768px breakpoint)
 - [ ] Add PropTypes validation to components (SectionItem, SkillRow, SectionTitle)
 - [ ] Fix CSS class naming inconsistencies (standardize camelCase vs kebab-case)
-- [ ] Remove the vestigial #loading CSS and app-loaded class (public/index.html styles an element that does not exist)
 - [x] Decide the All-Rounder education line (2026-11-30: "mobile puzzle game", company not named; shipped in v3.11)
 - [x] Make `pnpm generate-pdf-local` headless by default (2026-11-30: `--show` opens the Chrome window)
 - [ ] Run the PDF through an open-source ATS simulator (github.com/sunnypatell/ats-screener) to check the three extraction engines aren't missing something

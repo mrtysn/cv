@@ -26,8 +26,3 @@ if (rootElement.hasChildNodes()) {
     </ErrorBoundary>
   );
 }
-
-// Hide loading indicator once app is rendered
-setTimeout(() => {
-  document.body.classList.add('app-loaded');
-}, 100);
