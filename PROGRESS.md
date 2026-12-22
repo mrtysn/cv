@@ -21,6 +21,18 @@ This file documents substantial updates, changes, and important notes for the CV
 
 ---
 
+## 2026-12-22 - Skills kept under their heading in the PDF text
+**Type**: Discovery/Config
+**Impact**: Medium
+
+Semantic UI positions its grid, so Chrome painted the skill rows after the next
+section and the PDF text read "SKILLS EXTRACURRICULAR" with the skills following
+both. `App.css` puts `.ui.grid`, its rows and columns back in normal flow; the
+pages look the same. `scripts/ats-parse-check.py` now FAILs when a skill category
+is not between the SKILLS heading and the next one, in pypdf and pymupdf.
+
+---
+
 ## 2026-11-24 - Screen controls kept out of the PDF
 **Type**: Discovery/Config
 **Impact**: High

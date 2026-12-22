@@ -111,8 +111,12 @@ def load_expectations(root: Path) -> dict:
         words = re.sub(r"[{}]", "", str(experience[0]["responsibilities"][0])).split()
         first_bullet = " ".join(words[:4])
 
+    # Each skill row's first words in the PDF: the category name.
+    skill_rows = [s["category"] for s in read("skills.json") or [] if s.get("category")]
+
     return {
         "name": header.get("name", ""),
+        "skill_rows": skill_rows,
         "companies": companies,
         "first_bullet": first_bullet,
         "month_ranges": month_ranges,
@@ -343,6 +347,27 @@ def run_checks(texts: dict[str, str], links: list[str], expected: dict) -> Repor
         "cannot match the heading cannot scope the section under it. Source: "
         "src/App.css .fontSectionHeader",
     )
+
+    # Skill rows between the SKILLS heading and the next all-caps heading, in the
+    # two extractors that follow the content stream (pdfminer reorders by layout).
+    if expected["skill_rows"]:
+        astray = {}
+        for label in ("pypdf", "pymupdf"):
+            section = re.search(r"^\s*SKILLS\s*$(.*?)(?=^\s*[A-Z]{4,}\s*$|\Z)",
+                                texts[label], re.M | re.S)
+            body = " ".join(section.group(1).split()) if section else ""
+            lost = [c for c in expected["skill_rows"] if c not in body]
+            if lost:
+                astray[label] = lost
+        report.add(
+            "skills sit under their heading",
+            FAIL if astray else PASS,
+            "; ".join(f"{n} finds {len(v)} of {len(expected['skill_rows'])} rows elsewhere"
+                      for n, v in astray.items()) if astray
+            else f"all {len(expected['skill_rows'])} rows follow SKILLS",
+            "an ATS files the skills under the next section, or under none. Source: "
+            "the .ui.grid position rule in src/App.css",
+        )
 
     leaked = {n: sorted({m.group(0) for m in SCREEN_CONTROL.finditer(t)}
                         | {m.group(0) for m in SCREEN_CONTROL_TIGHT.finditer(re.sub(r"\s", "", t))})

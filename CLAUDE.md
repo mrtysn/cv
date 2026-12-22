@@ -137,11 +137,12 @@ Two warnings are known and accepted: bullet glyphs sit in their own text run, so
 list-item detection is unreliable though the text is intact, and pypdf fuses a
 few words across line breaks where the other two do not.
 
-Three App.css rules exist only to keep the check passing, and each carries a
+Four rules exist only to keep the check passing, and each carries a
 comment saying so. Tracking on `.fontSectionHeader` must stay at or under 1px or
 the headings extract as `E X P E R I E N C E`; the `position: static` override
 on bulleted list items keeps responsibilities next to the job they belong to;
-and the self-hosted `@font-face` blocks in `public/index.html` must carry no
+the `position: static` override on
+`.ui.grid` and its rows keeps the skills under their heading; and the self-hosted `@font-face` blocks in `public/index.html` must carry no
 `unicode-range` or Turkish characters split their words apart.
 
 No on-screen tool may reach the PDF. The check FAILs on control labels ("switch

@@ -296,3 +296,13 @@ sup {
   top: auto;
   vertical-align: 0.5em;
 }
+
+/* Semantic UI positions its grid, rows and columns (position: relative). Chrome paints positioned
+   elements after everything else in the flow, so the PDF text read "SKILLS EXTRACURRICULAR" and the
+   skills came after both headings. In normal flow each skill row follows its own heading, with the
+   same look. scripts/check-cv-pdf fails when a section's text leaves its heading. */
+.ui.grid,
+.ui.grid > .row,
+.ui.grid > .row > .column {
+  position: static !important;
+}
